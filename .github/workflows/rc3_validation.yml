@@ -1,0 +1,80 @@
+name: RC3 validation
+
+on:
+  push:
+    branches:
+      - release/rc3
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Android SDK components
+        run: >-
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install
+          "platforms;android-30" "build-tools;30.0.2" "ndk;22.1.7171670"
+
+      - name: Set up Java 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Verify the four pinned bootstraps
+        run: |
+          ./gradlew --no-daemon :app:downloadBootstraps
+          python3 .github/scripts/verify-release-bootstraps.py --pcre2 10.49 > "$RUNNER_TEMP/bootstrap-inputs.json"
+          echo "All four bootstrap archives verified with PCRE2 10.49"
+
+      - name: Build the unsigned APK, run release lint and unit tests
+        run: ./gradlew --no-daemon :app:assembleRelease :app:lintVitalRelease test
+
+      - name: Verify the candidate and record its source
+        shell: bash
+        run: |
+          sdk_tools="$ANDROID_HOME/build-tools/30.0.2"
+          apk="app/build/outputs/apk/release/termux-app_release_universal.apk"
+          output="$RUNNER_TEMP/ops-terminal-rc3"
+          unsigned="ops-terminal-2.0.0-rc.3-unsigned.apk"
+          source="ops-terminal-2.0.0-rc.3-source.tar.gz"
+          mkdir -- "$output"
+
+          "$sdk_tools/aapt" dump badging "$apk" > "$output/android-badging.txt"
+          grep -Eq "^package: name='com\.termux' versionCode='1004' versionName='2\.0\.0-rc\.3'" "$output/android-badging.txt"
+          grep -Fxq "application-label:'OPS-Terminal'" "$output/android-badging.txt"
+          if grep -Eq '^application-(debuggable|testOnly)' "$output/android-badging.txt"; then
+            echo "Candidate must be a non-debuggable release APK" >&2
+            exit 1
+          fi
+          if "$sdk_tools/apksigner" verify "$apk" >/dev/null 2>&1; then
+            echo "Candidate must remain unsigned for local release signing" >&2
+            exit 1
+          fi
+
+          git archive --format=tar --prefix=ops-terminal-2.0.0-rc.3/ "$GITHUB_SHA" |
+            gzip -n > "$output/$source"
+          install -m 0644 "$apk" "$output/$unsigned"
+
+          cd "$output"
+          python3 "$GITHUB_WORKSPACE/.github/scripts/verify-release-bootstraps.py" --pcre2 10.49 \
+            --apk "$unsigned" > bootstrap-contents.json
+          printf '%s\n' "$GITHUB_SHA" > source-commit.txt
+          sha256sum "$unsigned" "$source" bootstrap-contents.json source-commit.txt android-badging.txt > UNSIGNED-SHA256SUMS
+          sha256sum -c --strict UNSIGNED-SHA256SUMS
+
+      - name: Save unsigned candidate and source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ops-terminal-rc3-unsigned
+          path: ${{ runner.temp }}/ops-terminal-rc3/
+          if-no-files-found: error
+          compression-level: 0

@@ -1002,7 +1002,7 @@ public final class TerminalView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         if (mEmulator != null && mTerminalWallpaper != null &&
-            getWidth() > 0 && getHeight() > 0) {
+            mWallpaperVisibilityPercent > 0 && getWidth() > 0 && getHeight() > 0) {
             int bw = mTerminalWallpaper.getWidth();
             int bh = mTerminalWallpaper.getHeight();
             if (bw > 0 && bh > 0) {
