@@ -1,6 +1,6 @@
-![BLACKARCH OPS | Termux Wallpaper](assets/termux-wallpaper-banner.png)
+![OPS-Terminal | BLACKARCH OPS](assets/termux-wallpaper-banner.png)
 
-<h1 align="center">BlackArch OPS | Termux Wallpaper</h1>
+<h1 align="center">OPS-Terminal</h1>
 <p align="center"><strong>BLACKARCH OPS | Research &amp; Investigation</strong></p>
 
 <p align="center">
@@ -24,7 +24,7 @@ Set, adjust, or remove the terminal wallpaper from the context menu.
 | Feature build | H7, Termux Wallpaper 2.0 |
 | Upstream base | Termux `0.118.3`, package `com.termux`. RC1 uses version code `1002`. RC2 uses `1003`. |
 | Verified runtime | Clean install on Pixel 9 with GrapheneOS (ARM64) and Android 16 x86_64 emulator. RC1 → RC2 upgrade passed on x86_64. |
-| Pre-release | [Download RC2](https://github.com/Sylviomanuel-netizen/BlackArch-OPS-Termux-Wallpaper-Public/releases/tag/v2.0.0-rc.2) |
+| Pre-release | [Download RC2](https://github.com/Sylviomanuel-netizen/OPS-Terminal/releases/tag/v2.0.0-rc.2) |
 
 ## 02 / Wallpaper controls
 

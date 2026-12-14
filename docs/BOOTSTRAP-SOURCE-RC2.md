@@ -14,7 +14,7 @@ RC2 is based on Termux 0.118.3. The Android package is `com.termux` with version
 
 ## Distribution status / Estado de distribución
 
-The [RC2 pre-release](https://github.com/Sylviomanuel-netizen/BlackArch-OPS-Termux-Wallpaper-Public/releases/tag/v2.0.0-rc.2) contains the signed APK and its manifest. The APK SHA-256 is `986bfbf3b87066fa9c951a6f71af410ed79b7556f4951de874be7311314648df`.
+The [RC2 pre-release](https://github.com/Sylviomanuel-netizen/OPS-Terminal/releases/tag/v2.0.0-rc.2) contains the signed APK and its manifest. The APK SHA-256 is `986bfbf3b87066fa9c951a6f71af410ed79b7556f4951de874be7311314648df`.
 
 RC2 pasó la instalación limpia y la actualización desde RC1 en un emulador Android 16 x86_64. También pasó la instalación limpia en el perfil de prueba de un Pixel 9 con GrapheneOS (ARM64). Se verificó la disponibilidad de las fuentes externas de las 79 recetas del bootstrap.
 
