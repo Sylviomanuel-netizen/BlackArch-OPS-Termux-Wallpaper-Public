@@ -1,28 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:height="108dp"
     android:width="108dp"
+    android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Keep in sync with non-adaptive ic_launcher.xml -->
+    <!-- Keep the arch and prompt inside the adaptive icon's centered safe area. -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,38
-                          h6
-                          l12,16
-                          l-12,16
-                          h-6
-                          l12,-16
-                          "
-        />
+        android:fillColor="#16E0ED"
+        android:pathData="M54,25 L68.6,53 L67.8,55.1 L78.5,76 H74 L72.9,75.1 L63,55.5 L63.8,53.3 L54,34 L34.1,75.1 L33,76 H29.5 Z" />
 
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M56,66
-                          h18
-                          v4
-                          h-18
-                          "
-        />
+        android:fillColor="#16E0ED"
+        android:pathData="M47.5,60 L53.3,65.6 L47.5,71.2 L45.9,69.5 L49.8,65.6 L45.9,61.7 Z" />
 
+    <path
+        android:fillColor="#F42A46"
+        android:pathData="M54.8,68.4 H62.4 V70.7 H54.8 Z" />
 </vector>
