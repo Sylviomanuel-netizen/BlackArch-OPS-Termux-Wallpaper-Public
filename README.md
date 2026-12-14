@@ -22,9 +22,9 @@ Set, adjust, or remove the terminal wallpaper from the context menu.
 | Field | Details |
 |:---|:---|
 | Feature build | H7, Termux Wallpaper 2.0 |
-| Upstream base | Termux `0.118.3`, package `com.termux`. RC1 uses version code `1002`. RC2 uses `1003`. |
-| Verified runtime | Clean install on Pixel 9 with GrapheneOS (ARM64) and Android 16 x86_64 emulator. RC1 → RC2 upgrade passed on x86_64. |
-| Pre-release | [Download RC2](https://github.com/Sylviomanuel-netizen/OPS-Terminal/releases/tag/v2.0.0-rc.2) |
+| Upstream base | Termux `0.118.3`, package `com.termux`. RC1 uses version code `1002`, RC2 uses `1003`, and RC3 uses `1004`. |
+| Verified runtime | Clean install on Pixel 9 with GrapheneOS (ARM64) and Android 16 x86_64 emulator. RC1 → RC2 passed on x86_64. The signed RC3 APK was installed over RC2 and launched on x86_64 with its SHA-256 verified. |
+| Pre-release | [Download RC3](https://github.com/Sylviomanuel-netizen/OPS-Terminal/releases/tag/v2.0.0-rc.3) |
 
 ## 02 / Wallpaper controls
 

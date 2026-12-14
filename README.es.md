@@ -22,9 +22,9 @@ El menú contextual permite elegir el fondo de la terminal, ajustar su visibilid
 | Campo | Detalles |
 |:---|:---|
 | Compilación de la función | H7, Termux Wallpaper 2.0 |
-| Base upstream | Termux `0.118.3`, paquete `com.termux`. El código de versión de RC1 es `1002` y el de RC2 es `1003`. |
-| Pruebas realizadas | Instalación limpia en Pixel 9 con GrapheneOS (ARM64) y en emulador Android 16 x86_64. Actualización RC1 → RC2 verificada en x86_64. |
-| Versión preliminar | [Descarga RC2](https://github.com/Sylviomanuel-netizen/OPS-Terminal/releases/tag/v2.0.0-rc.2) |
+| Base upstream | Termux `0.118.3`, paquete `com.termux`. El código de versión de RC1 es `1002`, el de RC2 es `1003` y el de RC3 es `1004`. |
+| Pruebas realizadas | Instalación limpia en Pixel 9 con GrapheneOS (ARM64) y en emulador Android 16 x86_64. Actualización RC1 → RC2 verificada en x86_64. El APK firmado de RC3 se instaló sobre RC2 y abrió en x86_64 con su SHA-256 verificado. |
+| Versión preliminar | [Descarga RC3](https://github.com/Sylviomanuel-netizen/OPS-Terminal/releases/tag/v2.0.0-rc.3) |
 
 ## 02 / Controles del fondo
 
