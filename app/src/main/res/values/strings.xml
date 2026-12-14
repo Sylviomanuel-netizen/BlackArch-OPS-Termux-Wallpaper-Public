@@ -221,7 +221,8 @@
 
 
     <!-- About Preference -->
-    <string name="about_preference_title">About</string>
+    <string name="about_preference_title">About OPS-Terminal</string>
+    <string name="about_preference_credit">OPS-Terminal edition by Favela · BLACKARCH OPS. Based on Termux.</string>
 
     <!-- Donate Preference -->
     <string name="donate_preference_title">Donate</string>
