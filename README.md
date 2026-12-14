@@ -13,7 +13,9 @@
 
 [Español](README.es.md) · [Validation](docs/VALIDATION.md) · [Roadmap](ROADMAP.md) · [BLACKARCH OPS profile](https://github.com/Sylviomanuel-netizen)
 
-An independent Android fork of Termux with a native wallpaper behind the interactive terminal. Image selection, visibility, and removal are available from the terminal context menu.
+An independent fork based on [Termux 0.118.3](https://github.com/termux/termux-app/releases/tag/v0.118.3), maintained and signed by BLACKARCH OPS. This is an unofficial release. The Termux and BlackArch Linux projects are separate from BLACKARCH OPS.
+
+Set, adjust, or remove the terminal wallpaper from the context menu.
 
 ## 01 / Project at a glance
 

@@ -44,7 +44,9 @@ On a separate disposable installation, install RC1 and create a file in `$HOME`.
 
 ## Resumen en español
 
-El APK sin firmar superó la compilación release, el lint y las pruebas unitarias. La inspección del APK confirma PCRE2 10.49 en sus cuatro bootstraps. Quedan la firma de RC2, la instalación limpia en ARM64 y la prueba de actualización desde RC1. Al actualizar el APK, Termux conserva el entorno de paquetes existente. La actualización de esos paquetes se verifica por separado.
+La compilación de release, el lint y las pruebas unitarias pasaron en CI. RC2 se firmó con el certificado de RC1 y sus cuatro bootstraps incluyen PCRE2 10.49. Pasaron las instalaciones limpias en el Pixel 9 con GrapheneOS (ARM64) y en el emulador Android 16 (x86_64). La actualización de RC1 a RC2 en x86_64 conservó el archivo de prueba y el fondo.
+
+Al actualizar el APK, Termux conserva el entorno de paquetes existente. La actualización de esos paquetes se verifica por separado. Queda pendiente una recompilación reproducible independiente.
 
 ## Package inventory / Inventario de paquetes
 
